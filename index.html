@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هديتي 3.0 — منصة المعلم الاحترافية | Eng-Shafiq</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        blackboard: {
+                            50: '#f2fbf7',
+                            100: '#e1f7ec',
+                            500: '#10b981',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        teacherGold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+        
+        /* Glassmorphism Styling */
+        .glass-panel {
+            background: rgba(6, 78, 59, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col md:flex-row overflow-x-hidden selection:bg-teacherGold-500 selection:text-slate-950">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- SIDEBAR / NAVIGATION -->
+    <aside class="no-print w-full md:w-72 bg-slate-900/90 border-b md:border-b-0 md:border-l border-emerald-800/40 flex flex-col shrink-0 backdrop-blur-md z-30">
+        <!-- Logo & Branding Header -->
+        <div class="p-5 border-b border-emerald-900/60 bg-gradient-to-r from-blackboard-950 to-slate-900 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blackboard-700 via-blackboard-500 to-teacherGold-400 p-0.5 shadow-lg shadow-blackboard-900/50 flex items-center justify-center">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-teacherGold-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg text-slate-100 tracking-wide flex items-center gap-2">
+                        هديتي <span class="text-xs px-2 py-0.5 bg-teacherGold-500/20 text-teacherGold-400 border border-teacherGold-500/30 rounded-full font-mono">v3.0</span>
+                    </h1>
+                    <p class="text-xs text-emerald-400 font-medium">إعداد وإشراف: <span class="text-teacherGold-400 font-semibold">Eng-Shafiq</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 space-y-1.5 flex-1 overflow-y-auto" id="main-nav">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span>الرئيسية</span>
+            </button>
+
+            <button onclick="switchTab('classes')" id="nav-classes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="school" class="w-5 h-5"></i>
+                <span>الصفوف والمواد</span>
+            </button>
+
+            <button onclick="switchTab('students')" id="nav-students" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span>سجل الطلاب</span>
+            </button>
+
+            <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                <span>الحضور والغياب</span>
+            </button>
+
+            <button onclick="switchTab('grades')" id="nav-grades" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="award" class="w-5 h-5"></i>
+                <span>الاختبارات والدرجات</span>
+            </button>
+
+            <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>الجدول الدراسي</span>
+            </button>
+
+            <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                <span>التقارير والطباعة</span>
+            </button>
+
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-emerald-900/30 hover:text-emerald-400 font-medium text-sm">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span>الإعدادات والنظام</span>
+            </button>
+        </nav>
+
+        <!-- System Storage Badge -->
+        <div class="p-4 border-t border-slate-800 bg-slate-900/50">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span class="flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5 text-emerald-400"></i> IndexedDB</span>
+                <span class="text-emerald-400 font-mono" id="db-status-badge">جاهز (محلي)</span>
+            </div>
+            <p class="text-[11px] text-slate-500">يعمل بدون إنترنت 100% | حماية وحفظ تلقائي</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <!-- Top App Bar -->
+        <header class="no-print h-16 border-b border-emerald-900/30 bg-slate-900/60 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
+            <div class="flex items-center gap-4">
+                <h2 id="page-title" class="text-lg font-bold text-slate-100 flex items-center gap-2">
+                    الرئيسية
+                </h2>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Current Date display -->
+                <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400 bg-slate-800/60 px-3 py-1.5 rounded-lg border border-slate-700/50">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-teacherGold-400"></i>
+                    <span id="header-date"></span>
+                </div>
+
+                <!-- Quick Action Button -->
+                <button onclick="openModal('add-student-modal')" class="bg-gradient-to-r from-emerald-600 to-blackboard-700 hover:from-emerald-500 hover:to-blackboard-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-all shadow-md flex items-center gap-1.5">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>إضافة طالب</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic View Wrapper -->
+        <div class="p-4 md:p-8 flex-1 max-w-7xl w-full mx-auto space-y-6" id="content-area">
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="tab-view space-y-6">
+                <!-- Welcome Banner -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blackboard-950 via-blackboard-900 to-slate-900 border border-emerald-700/30 p-6 md:p-8 shadow-2xl">
+                    <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-teacherGold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-teacherGold-500/10 border border-teacherGold-500/30 text-teacherGold-400 text-xs font-semibold mb-2">مرحباً بك في هديتي 3.0</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white">أهلاً بك، <span class="text-transparent bg-clip-text bg-gradient-to-r from-teacherGold-300 via-teacherGold-400 to-amber-500" id="dash-teacher-name">المعلم Eng-Shafiq</span></h2>
+                            <p class="text-slate-400 text-sm mt-1" id="dash-school-name">مدرسة التفوق التعليمية - العام الدراسي 2026/2025</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="switchTab('attendance')" class="bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs px-4 py-2.5 rounded-xl border border-slate-700 transition flex items-center gap-2">
+                                <i data-lucide="check-square" class="w-4 h-4 text-emerald-400"></i> تسجيل حضور اليوم
+                            </button>
+                            <button onclick="switchTab('grades')" class="bg-teacherGold-500 hover:bg-teacherGold-600 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i> رصد الدرجات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">إجمالي الطلاب</p>
+                            <h3 class="text-2xl font-black text-white mt-1" id="stat-total-students">0</h3>
+                            <span class="text-[11px] text-emerald-400 flex items-center gap-1 mt-1"><i data-lucide="trending-up" class="w-3 h-3"></i> مسجلين بالقاعدة</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950/80 border border-emerald-700/40 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">نسبة الحضور اليوم</p>
+                            <h3 class="text-2xl font-black text-white mt-1" id="stat-attendance-rate">0%</h3>
+                            <span class="text-[11px] text-slate-400 flex items-center gap-1 mt-1" id="stat-attendance-count">0 من 0 طالب</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/40 flex items-center justify-center text-blue-400">
+                            <i data-lucide="user-check" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">متوسط الدرجات العام</p>
+                            <h3 class="text-2xl font-black text-white mt-1" id="stat-average-grade">0%</h3>
+                            <span class="text-[11px] text-teacherGold-400 flex items-center gap-1 mt-1"><i data-lucide="award" class="w-3 h-3"></i> كل الاختبارات</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-950/80 border border-amber-700/40 flex items-center justify-center text-teacherGold-400">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">عدد الصفوف والشعب</p>
+                            <h3 class="text-2xl font-black text-white mt-1" id="stat-classes-count">0</h3>
+                            <span class="text-[11px] text-purple-400 flex items-center gap-1 mt-1"><i data-lucide="layers" class="w-3 h-3"></i> غير محدودة</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-950/80 border border-purple-700/40 flex items-center justify-center text-purple-400">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content Rows -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Today Schedule Widget -->
+                    <div class="lg:col-span-2 glass-panel p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-emerald-800/30 pb-3">
+                            <h3 class="font-bold text-slate-100 flex items-center gap-2">
+                                <i data-lucide="calendar-days" class="w-5 h-5 text-teacherGold-400"></i>
+                                جدول حصص اليوم
+                            </h3>
+                            <span class="text-xs bg-emerald-900/50 text-emerald-300 border border-emerald-700/50 px-2.5 py-1 rounded-full" id="dash-today-name">اليوم</span>
+                        </div>
+
+                        <div id="dash-schedule-list" class="space-y-2.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Notifications / Recent Activities -->
+                    <div class="glass-panel p-6 rounded-2xl space-y-4">
+                        <h3 class="font-bold text-slate-100 flex items-center gap-2 border-b border-emerald-800/30 pb-3">
+                            <i data-lucide="bell" class="w-5 h-5 text-teacherGold-400"></i>
+                            تنبيهات المعلم
+                        </h3>
+                        <div class="space-y-3" id="dash-alerts-container">
+                            <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 flex gap-3 items-start">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-100 block mb-0.5">قاعدة البيانات نشطة</strong>
+                                    تم التبديل بنجاح إلى IndexedDB المطور لضمان حفظ بيانات آلاف الطلاب بدون إنترنت.
+                                </div>
+                            </div>
+                            <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 flex gap-3 items-start">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-teacherGold-400 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-100 block mb-0.5">إشراف هديتي 3.0</strong>
+                                    تم تخصيص المنصة بواسطة المعلم Eng-Shafiq لتلائم متطلبات المدرسة الذكية.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. CLASSES & SUBJECTS VIEW -->
+            <section id="view-classes" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">إدارة الصفوف والشعب والمواد</h2>
+                        <p class="text-xs text-slate-400 mt-1">أضف صفوفك غير المحدودة، والشعب التابعة لها، والمواد الدراسية.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="openModal('add-class-modal')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i> إضافة صف جديد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Classes Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="classes-grid">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- 3. STUDENTS VIEW -->
+            <section id="view-students" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">سجل الطلاب الكامل</h2>
+                        <p class="text-xs text-slate-400 mt-1">عرض وتعديل والبحث في بيانات جميع الطلاب بكل سهولة.</p>
+                    </div>
+                    <button onclick="openModal('add-student-modal')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i> إضافة طالب جديد
+                    </button>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row gap-4 items-center justify-between">
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <input type="text" id="student-search-input" onkeyup="filterStudents()" placeholder="ابحث باسم الطالب أو الرقم..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pr-9 pl-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div class="flex flex-wrap gap-3 w-full md:w-auto">
+                        <select id="student-filter-class" onchange="filterStudents()" class="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+                            <option value="">كل الصفوف</option>
+                        </select>
+                        <select id="student-filter-section" onchange="filterStudents()" class="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+                            <option value="">كل الشعب</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Student Table Container -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-900/30">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs text-slate-300">
+                            <thead class="bg-slate-900/80 text-slate-400 font-semibold border-b border-emerald-900/40">
+                                <tr>
+                                    <th class="p-4">#</th>
+                                    <th class="p-4">اسم الطالب</th>
+                                    <th class="p-4">الرقم</th>
+                                    <th class="p-4">الصف والشعبة</th>
+                                    <th class="p-4">هاتف ولي الأمر</th>
+                                    <th class="p-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body" class="divide-y divide-slate-800/60">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ATTENDANCE VIEW -->
+            <section id="view-attendance" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">تسجيل الحضور والغياب اليومي</h2>
+                        <p class="text-xs text-slate-400 mt-1">سجل تفقد الطلاب يومياً بنقرة واحدة مع الحفظ التلقائي.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="date" id="attendance-date" onchange="loadAttendanceSheet()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+                        <button onclick="markAllAttendance('present')" class="bg-emerald-900/60 hover:bg-emerald-800 text-emerald-300 text-xs px-3 py-2 rounded-xl border border-emerald-700/50 transition">
+                            تحضير الكل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Class & Section Selector for Attendance -->
+                <div class="glass-panel p-4 rounded-2xl flex flex-wrap gap-4 items-center">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-slate-400">الصف:</label>
+                        <select id="att-select-class" onchange="updateAttSectionOptions()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-slate-400">الشعبة:</label>
+                        <select id="att-select-section" onchange="loadAttendanceSheet()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Attendance Sheet Container -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-900/30">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs text-slate-300">
+                            <thead class="bg-slate-900/80 text-slate-400 font-semibold border-b border-emerald-900/40">
+                                <tr>
+                                    <th class="p-4">اسم الطالب</th>
+                                    <th class="p-4 text-center">الحالة اليومية</th>
+                                    <th class="p-4">ملاحظة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-table-body" class="divide-y divide-slate-800/60">
+                                <!-- Dynamic dynamic attendance rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. GRADES VIEW -->
+            <section id="view-grades" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">إدارة الاختبارات ورصد الدرجات</h2>
+                        <p class="text-xs text-slate-400 mt-1">حساب تلقائي للتقديرات، والمتوسط، وأعلى وأقل درجة دون ضياع بيانات.</p>
+                    </div>
+                    <button onclick="openModal('add-exam-modal')" class="bg-teacherGold-500 hover:bg-teacherGold-600 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-lg flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> إنشاء اختبار جديد
+                    </button>
+                </div>
+
+                <!-- Exam Selector Bar -->
+                <div class="glass-panel p-4 rounded-2xl flex flex-wrap gap-4 items-center justify-between">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="text-xs text-slate-400">اختر الاختبار:</label>
+                        <select id="grades-select-exam" onchange="loadGradeSheet()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-teacherGold-500 min-w-[200px]">
+                        </select>
+                    </div>
+
+                    <!-- Exam Statistics Pill -->
+                    <div class="flex items-center gap-4 text-xs" id="exam-stats-bar">
+                        <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                            <span class="text-slate-400">المتوسط: </span>
+                            <span class="text-teacherGold-400 font-bold" id="exam-stat-avg">-</span>
+                        </div>
+                        <div class="bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800">
+                            <span class="text-slate-400">نسبة النجاح: </span>
+                            <span class="text-emerald-400 font-bold" id="exam-stat-pass">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade Sheet Table -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-emerald-900/30">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs text-slate-300">
+                            <thead class="bg-slate-900/80 text-slate-400 font-semibold border-b border-emerald-900/40">
+                                <tr>
+                                    <th class="p-4">اسم الطالب</th>
+                                    <th class="p-4 w-36">الدرجة (من <span id="exam-max-score">100</span>)</th>
+                                    <th class="p-4 text-center">التقدير التلقائي</th>
+                                    <th class="p-4">الحالة والتحديث</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-table-body" class="divide-y divide-slate-800/60">
+                                <!-- Dynamic score rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. SCHEDULE VIEW -->
+            <section id="view-schedule" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">الجدول الدراسي التفاعلي</h2>
+                        <p class="text-xs text-slate-400 mt-1">تنظيم الحصص الأسبوعية وربطها بالصفوف والمواد.</p>
+                    </div>
+                    <button onclick="openModal('add-schedule-modal')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i> إضافة حصة للجدول
+                    </button>
+                </div>
+
+                <!-- Dynamic Weekly Timetable Grid -->
+                <div class="glass-panel p-4 rounded-2xl overflow-x-auto border border-emerald-900/30">
+                    <table class="w-full text-center text-xs border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-slate-900/80 text-teacherGold-400 font-bold border-b border-emerald-800/40">
+                                <th class="p-3 border-l border-slate-800">الحصة / اليوم</th>
+                                <th class="p-3 border-l border-slate-800">الأحد</th>
+                                <th class="p-3 border-l border-slate-800">الإثنين</th>
+                                <th class="p-3 border-l border-slate-800">الثلاثاء</th>
+                                <th class="p-3 border-l border-slate-800">الأربعاء</th>
+                                <th class="p-3">الخميس</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-matrix-body" class="divide-y divide-slate-800/60">
+                            <!-- Matrix slots -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 7. REPORTS VIEW -->
+            <section id="view-reports" class="tab-view hidden space-y-6">
+                <div class="no-print flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">التقارير الرسمية والطباعة</h2>
+                        <p class="text-xs text-slate-400 mt-1">توليد كشوفات بأسلوب A4 معتمد مع شعار المدرسة والتوقيع.</p>
+                    </div>
+                    <button onclick="window.print()" class="bg-teacherGold-500 hover:bg-teacherGold-600 text-slate-950 font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i> طباعة / تصدير PDF
+                    </button>
+                </div>
+
+                <!-- Report Config Bar -->
+                <div class="no-print glass-panel p-4 rounded-2xl flex flex-wrap gap-4 items-center">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-slate-400">نوع التقرير:</label>
+                        <select id="report-type" onchange="generateReport()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+                            <option value="student_list">كشف أسماء الطلاب</option>
+                            <option value="attendance_sheet">كشف الحضور الشهري</option>
+                            <option value="grades_summary">كشف درجات الاختبار</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-slate-400">الصف:</label>
+                        <select id="report-class" onchange="generateReport()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PRINTABLE PAPER TEMPLATE -->
+                <div class="bg-white text-slate-900 p-8 rounded-2xl shadow-2xl print-container max-w-4xl mx-auto space-y-6 min-h-[800px]" id="printable-report">
+                    <!-- School & Teacher Header -->
+                    <div class="flex justify-between items-center border-b-2 border-slate-800 pb-4">
+                        <div class="space-y-1">
+                            <h2 class="text-xl font-bold text-slate-900" id="rep-school-title">مدرسة التفوق التعليمية</h2>
+                            <p class="text-xs text-slate-600">العام الدراسي: <span id="rep-year">2026/2025</span></p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-14 h-14 bg-emerald-800 text-amber-400 rounded-full flex items-center justify-center font-bold text-xl border-2 border-amber-400 mx-auto">
+                                <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-700 mt-1 block">هديتي 3.0</span>
+                        </div>
+                        <div class="text-left space-y-1">
+                            <p class="text-xs font-bold text-slate-800">إعداد وإشراف:</p>
+                            <p class="text-sm font-extrabold text-emerald-800" id="rep-teacher-name">Eng-Shafiq</p>
+                            <p class="text-[10px] text-slate-500" id="rep-date-printed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Report Title -->
+                    <div class="text-center py-2 bg-slate-100 rounded-lg border border-slate-300">
+                        <h3 class="text-lg font-bold text-slate-800" id="rep-heading">كشف أسماء الطلاب</h3>
+                    </div>
+
+                    <!-- Dynamic Content Table -->
+                    <div id="rep-content-body">
+                        <!-- Dynamic printable report rows -->
+                    </div>
+
+                    <!-- Official Footer Signature Box -->
+                    <div class="pt-12 flex justify-between items-end text-xs text-slate-700">
+                        <div class="text-center space-y-8">
+                            <p class="font-bold">توقيع المعلم المسؤول</p>
+                            <p class="border-t border-slate-400 pt-1 w-36 text-slate-500" id="rep-signature-name">Eng-Shafiq</p>
+                        </div>
+                        <div class="text-center space-y-8">
+                            <p class="font-bold">ختم وإعتماد المدرسة</p>
+                            <div class="w-20 h-20 border-2 border-dashed border-slate-300 rounded-full mx-auto flex items-center justify-center text-[10px] text-slate-400">
+                                الختم الرسمي
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. SETTINGS VIEW -->
+            <section id="view-settings" class="tab-view hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white">إعدادات المنصة وإدارة قاعدة البيانات</h2>
+                    <p class="text-xs text-slate-400 mt-1">تخصيص البيانات العامة، وأخذ نسخة احتياطية من ملفات النظام.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Profile Settings Card -->
+                    <div class="glass-panel p-6 rounded-2xl space-y-4">
+                        <h3 class="font-bold text-slate-100 flex items-center gap-2 border-b border-emerald-800/30 pb-3">
+                            <i data-lucide="sliders" class="w-5 h-5 text-teacherGold-400"></i>
+                            البيانات الأساسية
+                        </h3>
+                        <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">اسم المعلم المشرف:</label>
+                                <input type="text" id="set-teacher-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">اسم المدرسة:</label>
+                                <input type="text" id="set-school-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">العام الدراسي:</label>
+                                    <input type="text" id="set-academic-year" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">الفصل الدراسي:</label>
+                                    <input type="text" id="set-term" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs py-2.5 rounded-xl transition shadow-md">
+                                حفظ التغييرات
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- IndexedDB Tools Card -->
+                    <div class="glass-panel p-6 rounded-2xl space-y-4">
+                        <h3 class="font-bold text-slate-100 flex items-center gap-2 border-b border-emerald-800/30 pb-3">
+                            <i data-lucide="database" class="w-5 h-5 text-teacherGold-400"></i>
+                            النسخ الاحتياطي والصيانة (IndexedDB)
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            تضمن قاعدة بيانات IndexedDB عدم فقدان بياناتك أثناء انقطاع الإنترنت. يمكنك تصدير نسخة احتياطية كاملاً بصيغة JSON لاستعادتها في أي وقت.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <button onclick="exportBackupJSON()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i> تصدير نسخة احتياطية (JSON)
+                            </button>
+
+                            <label class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="upload" class="w-4 h-4 text-teacherGold-400"></i> استرجاع نسخة من ملف
+                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                            </label>
+
+                            <button onclick="resetSampleData()" class="w-full bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold py-2.5 rounded-xl border border-rose-800/50 transition flex items-center justify-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> إعادة تحميل البيانات الافتراضية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MODALS -->
+
+    <!-- Modal: Add Student -->
+    <div id="add-student-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-emerald-800/50 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5 text-teacherGold-400"></i> إضافة طالب جديد</h3>
+                <button onclick="closeModal('add-student-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="add-student-form" onsubmit="saveStudent(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">اسم الطالب الكامل:</label>
+                    <input type="text" id="m-student-name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الصف الدراسي:</label>
+                        <select id="m-student-class" onchange="updateModalSectionOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الشعبة:</label>
+                        <select id="m-student-section" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">رقم الطالب/الأكاديمي:</label>
+                        <input type="text" id="m-student-number" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">رقم هاتف ولي الأمر:</label>
+                        <input type="text" id="m-student-phone" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">ملاحظات حصرية للمعلم:</label>
+                    <textarea id="m-student-notes" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('add-student-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs hover:bg-slate-700">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500">حفظ الطالب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Class -->
+    <div id="add-class-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-emerald-800/50 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="school" class="w-5 h-5 text-teacherGold-400"></i> إضافة صف دراسي جديد</h3>
+                <button onclick="closeModal('add-class-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="add-class-form" onsubmit="saveClass(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">اسم الصف (مثال: الصف السابع، الأول الثانوي):</label>
+                    <input type="text" id="m-class-name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">الشعب (افصل بينها بفاصلة مثل: أ، ب، ج):</label>
+                    <input type="text" id="m-class-sections" placeholder="أ, ب, ج" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">المواد الدراسية (افصل بينها بفاصلة مثل: English, رياضيات):</label>
+                    <input type="text" id="m-class-subjects" placeholder="English, الرياضيات, العلوم" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('add-class-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs hover:bg-slate-700">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500">حفظ الصف والمواد</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Exam -->
+    <div id="add-exam-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-emerald-800/50 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-teacherGold-400"></i> إنشاء اختبار جديد</h3>
+                <button onclick="closeModal('add-exam-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="add-exam-form" onsubmit="saveExam(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">عنوان الاختبار (مثال: منتصف الفصل الأول):</label>
+                    <input type="text" id="m-exam-title" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teacherGold-500" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الصف:</label>
+                        <select id="m-exam-class" onchange="updateExamSubjectOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teacherGold-500" required>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">المادة:</label>
+                        <select id="m-exam-subject" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teacherGold-500" required>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الدرجة الكلية القصوى:</label>
+                        <input type="number" id="m-exam-max" value="100" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teacherGold-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">تاريخ الاختبار:</label>
+                        <input type="date" id="m-exam-date" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-teacherGold-500" required>
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('add-exam-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs hover:bg-slate-700">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-teacherGold-500 text-slate-950 font-bold text-xs hover:bg-teacherGold-600">إنشاء الاختبار</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Schedule Slot -->
+    <div id="add-schedule-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-emerald-800/50 w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="calendar" class="w-5 h-5 text-teacherGold-400"></i> تعيين حصة في الجدول</h3>
+                <button onclick="closeModal('add-schedule-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="add-schedule-form" onsubmit="saveScheduleSlot(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">اليوم:</label>
+                        <select id="m-sch-day" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">رقم الحصة:</label>
+                        <select id="m-sch-period" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="1">الحصة الأولى</option>
+                            <option value="2">الحصة الثانية</option>
+                            <option value="3">الحصة الثالثة</option>
+                            <option value="4">الحصة الرابعة</option>
+                            <option value="5">الحصة الخامسة</option>
+                            <option value="6">الحصة السادسة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الصف:</label>
+                        <select id="m-sch-class" onchange="updateScheduleModalOptions()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">الشعبة:</label>
+                        <select id="m-sch-section" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">المادة الدراسية:</label>
+                    <select id="m-sch-subject" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                    </select>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('add-schedule-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs hover:bg-slate-700">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500">حفظ الحصة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC ENGINE -->
+    <script>
+        // ==========================================
+        // 1. INDEXEDDB ENGINE WRAPPER (HADAYATI 3.0)
+        // ==========================================
+        const DB_NAME = 'Hadayati_v3_DB';
+        const DB_VERSION = 1;
+        let db = null;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    
+                    if (!database.objectStoreNames.contains('settings')) {
+                        database.createObjectStore('settings', { keyPath: 'key' });
+                    }
+                    if (!database.objectStoreNames.contains('classes')) {
+                        database.createObjectStore('classes', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('sections')) {
+                        database.createObjectStore('sections', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('subjects')) {
+                        database.createObjectStore('subjects', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('students')) {
+                        database.createObjectStore('students', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('attendance')) {
+                        database.createObjectStore('attendance', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('exams')) {
+                        database.createObjectStore('exams', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('grades')) {
+                        database.createObjectStore('grades', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!database.objectStoreNames.contains('schedule')) {
+                        database.createObjectStore('schedule', { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+
+                request.onerror = (e) => {
+                    console.error('IndexedDB error:', e);
+                    reject(e);
+                };
+            });
+        }
+
+        // Generic IndexedDB CRUD Helper
+        function dbGetStore(storeName, mode = 'readonly') {
+            const tx = db.transaction(storeName, mode);
+            return tx.objectStore(storeName);
+        }
+
+        function dbGetAll(storeName) {
+            return new Promise((resolve) => {
+                const store = dbGetStore(storeName);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result || []);
+            });
+        }
+
+        function dbPut(storeName, item) {
+            return new Promise((resolve, reject) => {
+                const store = dbGetStore(storeName, 'readwrite');
+                const req = store.put(item);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = (e) => reject(e);
+            });
+        }
+
+        function dbDelete(storeName, id) {
+            return new Promise((resolve) => {
+                const store = dbGetStore(storeName, 'readwrite');
+                const req = store.delete(id);
+                req.onsuccess = () => resolve(true);
+            });
+        }
+
+        function dbClearStore(storeName) {
+            return new Promise((resolve) => {
+                const store = dbGetStore(storeName, 'readwrite');
+                const req = store.clear();
+                req.onsuccess = () => resolve(true);
+            });
+        }
+
+        // ==========================================
+        // 2. SEED INITIAL SAMPLE DATA IF FIRST TIME
+        // ==========================================
+        async function seedInitialDataIfNeeded() {
+            const settings = await dbGetAll('settings');
+            if (settings.length === 0) {
+                // Settings
+                await dbPut('settings', { key: 'teacherName', value: 'Eng-Shafiq' });
+                await dbPut('settings', { key: 'schoolName', value: 'مدرسة التفوق التعليمية' });
+                await dbPut('settings', { key: 'academicYear', value: '2026/2025' });
+                await dbPut('settings', { key: 'term', value: 'الفصل الأول' });
+
+                // Classes
+                const c1Id = await dbPut('classes', { name: 'الصف السابع' });
+                const c2Id = await dbPut('classes', { name: 'الصف الثامن' });
+                const c3Id = await dbPut('classes', { name: 'الصف التاسع' });
+                const c4Id = await dbPut('classes', { name: 'الأول الثانوي' });
+
+                // Sections
+                const s1Id = await dbPut('sections', { classId: c1Id, name: 'أ' });
+                const s2Id = await dbPut('sections', { classId: c1Id, name: 'ب' });
+                const s3Id = await dbPut('sections', { classId: c4Id, name: 'أ' });
+
+                // Subjects
+                const sub1Id = await dbPut('subjects', { classId: c1Id, name: 'English' });
+                const sub2Id = await dbPut('subjects', { classId: c1Id, name: 'الرياضيات' });
+                const sub3Id = await dbPut('subjects', { classId: c4Id, name: 'English' });
+
+                // Sample Students
+                await dbPut('students', { name: 'أحمد محمد علي', studentNumber: '1001', classId: c1Id, sectionId: s1Id, phone: '771234567', notes: 'طالب ممتاز ومجتهد' });
+                await dbPut('students', { name: 'محمد عبد الله الشامي', studentNumber: '1002', classId: c1Id, sectionId: s1Id, phone: '772345678', notes: '' });
+                await dbPut('students', { name: 'خالد عمر الحسامي', studentNumber: '1003', classId: c1Id, sectionId: s2Id, phone: '773456789', notes: '' });
+                await dbPut('students', { name: 'عمر القاسمي', studentNumber: '2001', classId: c4Id, sectionId: s3Id, phone: '774567890', notes: 'متفوق في الإنجليزية' });
+
+                // Sample Schedule
+                await dbPut('schedule', { day: 'الأحد', period: '1', classId: c1Id, sectionId: s1Id, subjectId: sub1Id });
+                await dbPut('schedule', { day: 'الأحد', period: '2', classId: c4Id, sectionId: s3Id, subjectId: sub3Id });
+                await dbPut('schedule', { day: 'الإثنين', period: '1', classId: c1Id, sectionId: s2Id, subjectId: sub2Id });
+
+                // Sample Exam
+                const exId = await dbPut('exams', { title: 'منتصف الفصل الأول', classId: c1Id, subjectId: sub1Id, maxScore: 100, date: new Date().toISOString().split('T')[0] });
+                
+                // Sample Grades
+                const students = await dbGetAll('students');
+                if (students.length > 0) {
+                    await dbPut('grades', { examId: exId, studentId: students[0].id, score: 95 });
+                    await dbPut('grades', { examId: exId, studentId: students[1].id, score: 82 });
+                }
+            }
+        }
+
+        // ==========================================
+        // 3. APPLICATION STATE & TAB NAVIGATION
+        // ==========================================
+        let currentTab = 'dashboard';
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-950/80', 'text-teacherGold-400', 'border-r-4', 'border-teacherGold-400');
+            });
+
+            const targetView = document.getElementById(`view-${tabId}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            const navBtn = document.getElementById(`nav-${tabId}`);
+            if (navBtn) navBtn.classList.add('bg-emerald-950/80', 'text-teacherGold-400', 'border-r-4', 'border-teacherGold-400');
+
+            // Set Page Title
+            const titles = {
+                dashboard: 'الرئيسية - لوحة التحكم',
+                classes: 'إدارة الصفوف والشعب والمواد',
+                students: 'سجل وإدارة الطلاب',
+                attendance: 'دفتر الحضور والغياب اليومي',
+                grades: 'سجل الدرجات والاختبارات',
+                schedule: 'الجدول الدراسي الأسبوعي',
+                reports: 'التقارير الرسمية والطباعة A4',
+                settings: 'إعدادات المنصة وصيانة IndexedDB'
+            };
+            document.getElementById('page-title').innerText = titles[tabId] || 'هديتي 3.0';
+
+            // Refresh tab content
+            refreshCurrentTab();
+        }
+
+        function refreshCurrentTab() {
+            if (currentTab === 'dashboard') loadDashboardData();
+            if (currentTab === 'classes') loadClassesView();
+            if (currentTab === 'students') loadStudentsView();
+            if (currentTab === 'attendance') initAttendanceView();
+            if (currentTab === 'grades') initGradesView();
+            if (currentTab === 'schedule') loadScheduleGrid();
+            if (currentTab === 'reports') initReportsView();
+            if (currentTab === 'settings') loadSettingsView();
+        }
+
+        // ==========================================
+        // 4. TAB RENDERING LOGIC
+        // ==========================================
+
+        // --- A. DASHBOARD ---
+        async function loadDashboardData() {
+            const settings = await dbGetAll('settings');
+            const getSet = (k) => settings.find(s => s.key === k)?.value || '';
+
+            document.getElementById('dash-teacher-name').innerText = getSet('teacherName') || 'Eng-Shafiq';
+            document.getElementById('dash-school-name').innerText = `${getSet('schoolName') || 'مدرسة التفوق'} - العام ${getSet('academicYear') || '2026/2025'}`;
+
+            // Stats
+            const students = await dbGetAll('students');
+            const classes = await dbGetAll('classes');
+            const attendance = await dbGetAll('attendance');
+            const grades = await dbGetAll('grades');
+
+            document.getElementById('stat-total-students').innerText = students.length;
+            document.getElementById('stat-classes-count').innerText = classes.length;
+
+            // Attendance Stat Today
+            const todayStr = new Date().toISOString().split('T')[0];
+            const todayAtt = attendance.filter(a => a.date === todayStr);
+            if (todayAtt.length > 0) {
+                const presentCount = todayAtt.filter(a => a.status === 'present').length;
+                const rate = Math.round((presentCount / todayAtt.length) * 100);
+                document.getElementById('stat-attendance-rate').innerText = `${rate}%`;
+                document.getElementById('stat-attendance-count').innerText = `${presentCount} من ${todayAtt.length} طالب`;
+            } else {
+                document.getElementById('stat-attendance-rate').innerText = '0%';
+                document.getElementById('stat-attendance-count').innerText = 'لم يتم التحضير اليوم';
+            }
+
+            // Grade Average
+            if (grades.length > 0) {
+                const sum = grades.reduce((acc, g) => acc + (Number(g.score) || 0), 0);
+                const avg = Math.round(sum / grades.length);
+                document.getElementById('stat-average-grade').innerText = `${avg}%`;
+            } else {
+                document.getElementById('stat-average-grade').innerText = '-';
+            }
+
+            // Schedule List Today
+            const daysMap = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const currentDayName = daysMap[new Date().getDay()] || 'الأحد';
+            document.getElementById('dash-today-name').innerText = currentDayName;
+
+            const schedule = await dbGetAll('schedule');
+            const todaySched = schedule.filter(s => s.day === currentDayName);
+
+            const schedContainer = document.getElementById('dash-schedule-list');
+            if (todaySched.length === 0) {
+                schedContainer.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">لا توجد حصص مجدولة ليوم ${currentDayName}.</p>`;
+            } else {
+                const subjects = await dbGetAll('subjects');
+                const sections = await dbGetAll('sections');
+
+                schedContainer.innerHTML = todaySched.map(s => {
+                    const cls = classes.find(c => c.id === s.classId)?.name || 'صف';
+                    const sec = sections.find(sec => sec.id === s.sectionId)?.name || '';
+                    const sub = subjects.find(sub => sub.id === s.subjectId)?.name || 'مادة';
+
+                    return `
+                        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-emerald-900/40 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-950 text-emerald-400 font-bold text-xs flex items-center justify-center border border-emerald-800/50">#${s.period}</span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-white">${cls} (شعبة ${sec})</h4>
+                                    <p class="text-[11px] text-teacherGold-400 mt-0.5">${sub}</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">الحصة ${s.period}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // --- B. CLASSES & SUBJECTS ---
+        async function loadClassesView() {
+            const classes = await dbGetAll('classes');
+            const sections = await dbGetAll('sections');
+            const subjects = await dbGetAll('subjects');
+            const students = await dbGetAll('students');
+
+            const grid = document.getElementById('classes-grid');
+            if (classes.length === 0) {
+                grid.innerHTML = '<p class="text-xs text-slate-500 col-span-3 text-center py-8">لا يوجد صفوف مضافة حالياً.</p>';
+                return;
+            }
+
+            grid.innerHTML = classes.map(c => {
+                const classSecs = sections.filter(s => s.classId === c.id);
+                const classSubs = subjects.filter(s => s.classId === c.id);
+                const classStuds = students.filter(s => s.classId === c.id);
+
+                return `
+                    <div class="glass-panel p-5 rounded-2xl space-y-4 relative group">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blackboard-900 border border-emerald-700/50 flex items-center justify-center text-teacherGold-400 font-bold">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-slate-100 text-base">${c.name}</h3>
+                                    <span class="text-[11px] text-emerald-400 font-medium">${classStuds.length} طالب مسجل</span>
+                                </div>
+                            </div>
+                            <button onclick="deleteClass(${c.id})" class="text-slate-500 hover:text-rose-400 p-1 transition" title="حذف الصف">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Sections Pill List -->
+                        <div>
+                            <span class="text-[11px] text-slate-400 block mb-1.5 font-medium">الشعب المتاحة:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${classSecs.map(s => `<span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-xs text-slate-300">شعبة ${s.name}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Subjects List -->
+                        <div>
+                            <span class="text-[11px] text-slate-400 block mb-1.5 font-medium">المواد الدراسية:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${classSubs.map(sub => `<span class="px-2.5 py-0.5 rounded-md bg-emerald-950/80 border border-emerald-800 text-xs text-teacherGold-400">${sub.name}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        async function saveClass(e) {
+            e.preventDefault();
+            const name = document.getElementById('m-class-name').value.trim();
+            const secsRaw = document.getElementById('m-class-sections').value.split(',').map(s => s.trim()).filter(Boolean);
+            const subsRaw = document.getElementById('m-class-subjects').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            if (!name) return;
+
+            const classId = await dbPut('classes', { name });
+
+            for (let secName of secsRaw) {
+                await dbPut('sections', { classId, name: secName });
+            }
+            for (let subName of subsRaw) {
+                await dbPut('subjects', { classId, name: subName });
+            }
+
+            showToast('تمت إضافة الصف والشعب والمواد بنجاح!');
+            closeModal('add-class-modal');
+            document.getElementById('add-class-form').reset();
+            loadClassesView();
+        }
+
+        async function deleteClass(classId) {
+            if (!confirm('هل أنت تأكد من حذف هذا الصف وكل الشعب والطلاب التابعين له؟')) return;
+            await dbDelete('classes', classId);
+            showToast('تم حذف الصف بنجاح');
+            loadClassesView();
+        }
+
+        // --- C. STUDENTS VIEW ---
+        async function loadStudentsView() {
+            await populateClassSelects();
+            filterStudents();
+        }
+
+        async function populateClassSelects() {
+            const classes = await dbGetAll('classes');
+            
+            // Filter Select
+            const filterClsSelect = document.getElementById('student-filter-class');
+            filterClsSelect.innerHTML = '<option value="">كل الصفوف</option>' + classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            // Modal Class Select
+            const modalClsSelect = document.getElementById('m-student-class');
+            modalClsSelect.innerHTML = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            updateModalSectionOptions();
+        }
+
+        async function updateModalSectionOptions() {
+            const classId = Number(document.getElementById('m-student-class').value);
+            const sections = await dbGetAll('sections');
+            const classSecs = sections.filter(s => s.classId === classId);
+
+            const modalSecSelect = document.getElementById('m-student-section');
+            modalSecSelect.innerHTML = classSecs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        async function filterStudents() {
+            const query = document.getElementById('student-search-input').value.toLowerCase().trim();
+            const classFilter = document.getElementById('student-filter-class').value;
+            const sectionFilter = document.getElementById('student-filter-section').value;
+
+            const students = await dbGetAll('students');
+            const classes = await dbGetAll('classes');
+            const sections = await dbGetAll('sections');
+
+            let filtered = students.filter(st => {
+                const matchesQuery = st.name.toLowerCase().includes(query) || st.studentNumber.toLowerCase().includes(query);
+                const matchesClass = !classFilter || st.classId === Number(classFilter);
+                const matchesSec = !sectionFilter || st.sectionId === Number(sectionFilter);
+                return matchesQuery && matchesClass && matchesSec;
+            });
+
+            const tbody = document.getElementById('students-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-slate-500">لا يوجد طلاب يطابقون خيارات البحث.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((st, idx) => {
+                const clsName = classes.find(c => c.id === st.classId)?.name || '-';
+                const secName = sections.find(s => s.id === st.sectionId)?.name || '-';
+
+                return `
+                    <tr class="hover:bg-slate-900/50 transition">
+                        <td class="p-4 font-mono text-slate-500">${idx + 1}</td>
+                        <td class="p-4 font-bold text-white flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-emerald-950 text-emerald-400 flex items-center justify-center border border-emerald-700/40 text-xs font-bold">
+                                ${st.name.charAt(0)}
+                            </div>
+                            <span>${st.name}</span>
+                        </td>
+                        <td class="p-4 font-mono text-teacherGold-400">${st.studentNumber}</td>
+                        <td class="p-4">${clsName} - شعبة (${secName})</td>
+                        <td class="p-4 font-mono text-slate-400 dir-ltr text-right">${st.phone || '-'}</td>
+                        <td class="p-4 text-center">
+                            <button onclick="deleteStudent(${st.id})" class="text-slate-500 hover:text-rose-400 p-1.5 transition" title="حذف الطالب">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        async function saveStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('m-student-name').value.trim();
+            const classId = Number(document.getElementById('m-student-class').value);
+            const sectionId = Number(document.getElementById('m-student-section').value);
+            const studentNumber = document.getElementById('m-student-number').value.trim();
+            const phone = document.getElementById('m-student-phone').value.trim();
+            const notes = document.getElementById('m-student-notes').value.trim();
+
+            await dbPut('students', { name, classId, sectionId, studentNumber, phone, notes });
+
+            showToast('تم حفظ بيانات الطالب بنجاح');
+            closeModal('add-student-modal');
+            document.getElementById('add-student-form').reset();
+            filterStudents();
+        }
+
+        async function deleteStudent(id) {
+            if (!confirm('هل أنت تأكد من حذف هذا الطالب من النظام؟')) return;
+            await dbDelete('students', id);
+            showToast('تم حذف الطالب');
+            filterStudents();
+        }
+
+        // --- D. ATTENDANCE SYSTEM ---
+        async function initAttendanceView() {
+            document.getElementById('attendance-date').value = new Date().toISOString().split('T')[0];
+            const classes = await dbGetAll('classes');
+
+            const classSelect = document.getElementById('att-select-class');
+            classSelect.innerHTML = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            await updateAttSectionOptions();
+        }
+
+        async function updateAttSectionOptions() {
+            const classId = Number(document.getElementById('att-select-class').value);
+            const sections = await dbGetAll('sections');
+            const classSecs = sections.filter(s => s.classId === classId);
+
+            const secSelect = document.getElementById('att-select-section');
+            secSelect.innerHTML = classSecs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+            loadAttendanceSheet();
+        }
+
+        async function loadAttendanceSheet() {
+            const date = document.getElementById('attendance-date').value;
+            const classId = Number(document.getElementById('att-select-class').value);
+            const sectionId = Number(document.getElementById('att-select-section').value);
+
+            const students = await dbGetAll('students');
+            const classStudents = students.filter(st => st.classId === classId && st.sectionId === sectionId);
+
+            const allAtt = await dbGetAll('attendance');
+            const dateAtt = allAtt.filter(a => a.date === date);
+
+            const tbody = document.getElementById('attendance-table-body');
+            if (classStudents.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center py-8 text-slate-500">لا يوجد طلاب في هذه الشعبة.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = classStudents.map(st => {
+                const existing = dateAtt.find(a => a.studentId === st.id);
+                const status = existing ? existing.status : 'present';
+
+                return `
+                    <tr class="hover:bg-slate-900/40">
+                        <td class="p-4 font-bold text-white">${st.name}</td>
+                        <td class="p-4 text-center">
+                            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                                <button onclick="setAttendanceStatus(${st.id}, 'present')" class="px-3 py-1 text-xs rounded-lg transition font-semibold ${status === 'present' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">حاضر</button>
+                                <button onclick="setAttendanceStatus(${st.id}, 'absent')" class="px-3 py-1 text-xs rounded-lg transition font-semibold ${status === 'absent' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'}">غائب</button>
+                                <button onclick="setAttendanceStatus(${st.id}, 'late')" class="px-3 py-1 text-xs rounded-lg transition font-semibold ${status === 'late' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'}">متأخر</button>
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <input type="text" value="${existing?.note || ''}" onchange="saveAttendanceNote(${st.id}, this.value)" placeholder="إضافة ملاحظة..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function setAttendanceStatus(studentId, status) {
+            const date = document.getElementById('attendance-date').value;
+            const classId = Number(document.getElementById('att-select-class').value);
+            const sectionId = Number(document.getElementById('att-select-section').value);
+
+            const allAtt = await dbGetAll('attendance');
+            let existing = allAtt.find(a => a.date === date && a.studentId === studentId);
+
+            if (existing) {
+                existing.status = status;
+                await dbPut('attendance', existing);
+            } else {
+                await dbPut('attendance', { date, classId, sectionId, studentId, status, note: '' });
+            }
+
+            showToast('تم تحديث حالة الحضور تلقائياً');
+            loadAttendanceSheet();
+        }
+
+        async function saveAttendanceNote(studentId, note) {
+            const date = document.getElementById('attendance-date').value;
+            const classId = Number(document.getElementById('att-select-class').value);
+            const sectionId = Number(document.getElementById('att-select-section').value);
+
+            const allAtt = await dbGetAll('attendance');
+            let existing = allAtt.find(a => a.date === date && a.studentId === studentId);
+
+            if (existing) {
+                existing.note = note;
+                await dbPut('attendance', existing);
+            } else {
+                await dbPut('attendance', { date, classId, sectionId, studentId, status: 'present', note });
+            }
+            showToast('تم حفظ الملاحظة');
+        }
+
+        async function markAllAttendance(status) {
+            const date = document.getElementById('attendance-date').value;
+            const classId = Number(document.getElementById('att-select-class').value);
+            const sectionId = Number(document.getElementById('att-select-section').value);
+
+            const students = await dbGetAll('students');
+            const classStudents = students.filter(st => st.classId === classId && st.sectionId === sectionId);
+
+            const allAtt = await dbGetAll('attendance');
+
+            for (let st of classStudents) {
+                let existing = allAtt.find(a => a.date === date && a.studentId === st.id);
+                if (existing) {
+                    existing.status = status;
+                    await dbPut('attendance', existing);
+                } else {
+                    await dbPut('attendance', { date, classId, sectionId, studentId, status, note: '' });
+                }
+            }
+
+            showToast('تم تحضير جميع الطلاب بالصف');
+            loadAttendanceSheet();
+        }
+
+        // --- E. EXAMS & GRADES ---
+        async function initGradesView() {
+            await populateExamSelect();
+            await populateModalExamClasses();
+            loadGradeSheet();
+        }
+
+        async function populateExamSelect() {
+            const exams = await dbGetAll('exams');
+            const select = document.getElementById('grades-select-exam');
+
+            if (exams.length === 0) {
+                select.innerHTML = '<option value="">لا يوجد اختبارات مضافة</option>';
+                return;
+            }
+
+            const classes = await dbGetAll('classes');
+            const subjects = await dbGetAll('subjects');
+
+            select.innerHTML = exams.map(e => {
+                const clsName = classes.find(c => c.id === e.classId)?.name || '';
+                const subName = subjects.find(s => s.id === e.subjectId)?.name || '';
+                return `<option value="${e.id}">${e.title} - ${clsName} (${subName})</option>`;
+            }).join('');
+        }
+
+        async function populateModalExamClasses() {
+            const classes = await dbGetAll('classes');
+            const clsSelect = document.getElementById('m-exam-class');
+            clsSelect.innerHTML = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            updateExamSubjectOptions();
+        }
+
+        async function updateExamSubjectOptions() {
+            const classId = Number(document.getElementById('m-exam-class').value);
+            const subjects = await dbGetAll('subjects');
+            const classSubs = subjects.filter(s => s.classId === classId);
+
+            const subSelect = document.getElementById('m-exam-subject');
+            subSelect.innerHTML = classSubs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        async function loadGradeSheet() {
+            const examId = Number(document.getElementById('grades-select-exam').value);
+            if (!examId) {
+                document.getElementById('grades-table-body').innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-500">يرجى تحديد أو إنشاء اختبار.</td></tr>';
+                return;
+            }
+
+            const exams = await dbGetAll('exams');
+            const exam = exams.find(e => e.id === examId);
+            if (!exam) return;
+
+            document.getElementById('exam-max-score').innerText = exam.maxScore;
+
+            const students = await dbGetAll('students');
+            const examStudents = students.filter(st => st.classId === exam.classId);
+
+            const allGrades = await dbGetAll('grades');
+            const examGrades = allGrades.filter(g => g.examId === examId);
+
+            // Compute statistics
+            if (examGrades.length > 0) {
+                const totalScores = examGrades.reduce((acc, g) => acc + Number(g.score || 0), 0);
+                const avg = Math.round(totalScores / examGrades.length);
+                const passCount = examGrades.filter(g => (Number(g.score) / exam.maxScore) >= 0.5).length;
+                const passRate = Math.round((passCount / examGrades.length) * 100);
+
+                document.getElementById('exam-stat-avg').innerText = `${avg} / ${exam.maxScore}`;
+                document.getElementById('exam-stat-pass').innerText = `${passRate}%`;
+            } else {
+                document.getElementById('exam-stat-avg').innerText = '-';
+                document.getElementById('exam-stat-pass').innerText = '-';
+            }
+
+            const tbody = document.getElementById('grades-table-body');
+            if (examStudents.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-8 text-slate-500">لا يوجد طلاب بالصف المحدد لهذا الاختبار.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = examStudents.map(st => {
+                const gradeItem = examGrades.find(g => g.studentId === st.id);
+                const scoreVal = gradeItem ? gradeItem.score : '';
+
+                let badge = '-';
+                if (scoreVal !== '') {
+                    const ratio = Number(scoreVal) / exam.maxScore;
+                    if (ratio >= 0.9) badge = '<span class="px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-400 font-bold border border-emerald-800">ممتاز</span>';
+                    else if (ratio >= 0.8) badge = '<span class="px-2.5 py-1 rounded-md bg-blue-950 text-blue-400 font-bold border border-blue-800">جيد جداً</span>';
+                    else if (ratio >= 0.65) badge = '<span class="px-2.5 py-1 rounded-md bg-amber-950 text-amber-400 font-bold border border-amber-800">جيد</span>';
+                    else if (ratio >= 0.5) badge = '<span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">مقبول</span>';
+                    else badge = '<span class="px-2.5 py-1 rounded-md bg-rose-950 text-rose-400 font-bold border border-rose-800">ضعيف</span>';
+                }
+
+                return `
+                    <tr class="hover:bg-slate-900/40">
+                        <td class="p-4 font-bold text-white">${st.name}</td>
+                        <td class="p-4">
+                            <input type="number" min="0" max="${exam.maxScore}" value="${scoreVal}" onchange="saveGrade(${examId}, ${st.id}, this.value)" placeholder="0" class="w-24 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-teacherGold-400 font-mono font-bold focus:outline-none focus:border-teacherGold-500">
+                        </td>
+                        <td class="p-4 text-center">${badge}</td>
+                        <td class="p-4 text-xs text-slate-400">
+                            ${scoreVal !== '' ? '<span class="text-emerald-400 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> تم الحفظ</span>' : 'بانتظار الرصد'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        async function saveGrade(examId, studentId, score) {
+            const allGrades = await dbGetAll('grades');
+            let existing = allGrades.find(g => g.examId === examId && g.studentId === studentId);
+
+            if (existing) {
+                existing.score = Number(score);
+                await dbPut('grades', existing);
+            } else {
+                await dbPut('grades', { examId, studentId, score: Number(score) });
+            }
+
+            showToast('تم حفظ الدرجة تلقائياً');
+            loadGradeSheet();
+        }
+
+        async function saveExam(e) {
+            e.preventDefault();
+            const title = document.getElementById('m-exam-title').value.trim();
+            const classId = Number(document.getElementById('m-exam-class').value);
+            const subjectId = Number(document.getElementById('m-exam-subject').value);
+            const maxScore = Number(document.getElementById('m-exam-max').value);
+            const date = document.getElementById('m-exam-date').value;
+
+            await dbPut('exams', { title, classId, subjectId, maxScore, date });
+
+            showToast('تم إنشاء الاختبار بنجاح');
+            closeModal('add-exam-modal');
+            document.getElementById('add-exam-form').reset();
+            await populateExamSelect();
+            loadGradeSheet();
+        }
+
+        // --- F. SCHEDULE MATRIX ---
+        async function loadScheduleGrid() {
+            const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+            const periods = ['1', '2', '3', '4', '5', '6'];
+
+            const schedule = await dbGetAll('schedule');
+            const classes = await dbGetAll('classes');
+            const sections = await dbGetAll('sections');
+            const subjects = await dbGetAll('subjects');
+
+            const tbody = document.getElementById('schedule-matrix-body');
+            tbody.innerHTML = periods.map(p => {
+                return `
+                    <tr>
+                        <td class="p-3 font-bold bg-slate-900/90 text-slate-300 border-l border-slate-800">الحصة ${p}</td>
+                        ${days.map(d => {
+                            const slot = schedule.find(s => s.day === d && s.period === p);
+                            if (slot) {
+                                const cls = classes.find(c => c.id === slot.classId)?.name || 'صف';
+                                const sec = sections.find(sec => sec.id === slot.sectionId)?.name || '';
+                                const sub = subjects.find(sub => sub.id === slot.subjectId)?.name || 'مادة';
+
+                                return `
+                                    <td class="p-2 border-l border-slate-800 bg-emerald-950/40 border-b border-emerald-900/30">
+                                        <div class="p-2 rounded-xl bg-slate-900/80 border border-emerald-700/40 text-xs relative group">
+                                            <strong class="text-white block">${cls} (${sec})</strong>
+                                            <span class="text-teacherGold-400 font-semibold block text-[11px] mt-0.5">${sub}</span>
+                                            <button onclick="deleteScheduleSlot(${slot.id})" class="absolute top-1 left-1 opacity-0 group-hover:opacity-100 text-rose-400 transition">
+                                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                `;
+                            } else {
+                                return `
+                                    <td class="p-2 border-l border-slate-800 text-slate-600 text-[11px]">
+                                        -
+                                    </td>
+                                `;
+                            }
+                        }).join('')}
+                    </tr>
+                `;
+            }).join('');
+
+            await populateScheduleModalClasses();
+            lucide.createIcons();
+        }
+
+        async function populateScheduleModalClasses() {
+            const classes = await dbGetAll('classes');
+            const clsSelect = document.getElementById('m-sch-class');
+            clsSelect.innerHTML = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            updateScheduleModalOptions();
+        }
+
+        async function updateScheduleModalOptions() {
+            const classId = Number(document.getElementById('m-sch-class').value);
+            const sections = await dbGetAll('sections');
+            const subjects = await dbGetAll('subjects');
+
+            const classSecs = sections.filter(s => s.classId === classId);
+            const classSubs = subjects.filter(s => s.classId === classId);
+
+            document.getElementById('m-sch-section').innerHTML = classSecs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+            document.getElementById('m-sch-subject').innerHTML = classSubs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        async function saveScheduleSlot(e) {
+            e.preventDefault();
+            const day = document.getElementById('m-sch-day').value;
+            const period = document.getElementById('m-sch-period').value;
+            const classId = Number(document.getElementById('m-sch-class').value);
+            const sectionId = Number(document.getElementById('m-sch-section').value);
+            const subjectId = Number(document.getElementById('m-sch-subject').value);
+
+            await dbPut('schedule', { day, period, classId, sectionId, subjectId });
+
+            showToast('تمت إضافة الحصة للجدول');
+            closeModal('add-schedule-modal');
+            loadScheduleGrid();
+        }
+
+        async function deleteScheduleSlot(id) {
+            await dbDelete('schedule', id);
+            showToast('تم إلغاء الحصة من الجدول');
+            loadScheduleGrid();
+        }
+
+        // --- G. REPORTS & PRINTING ---
+        async function initReportsView() {
+            const classes = await dbGetAll('classes');
+            const select = document.getElementById('report-class');
+            select.innerHTML = '<option value="">كل الصفوف</option>' + classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            generateReport();
+        }
+
+        async function generateReport() {
+            const type = document.getElementById('report-type').value;
+            const classId = document.getElementById('report-class').value;
+
+            const settings = await dbGetAll('settings');
+            const getSet = (k) => settings.find(s => s.key === k)?.value || '';
+
+            document.getElementById('rep-school-title').innerText = getSet('schoolName') || 'مدرسة التفوق';
+            document.getElementById('rep-teacher-name').innerText = getSet('teacherName') || 'Eng-Shafiq';
+            document.getElementById('rep-signature-name').innerText = getSet('teacherName') || 'Eng-Shafiq';
+            document.getElementById('rep-year').innerText = getSet('academicYear') || '2026/2025';
+            document.getElementById('rep-date-printed').innerText = new Date().toLocaleDateString('ar-EG');
+
+            const students = await dbGetAll('students');
+            const classes = await dbGetAll('classes');
+            const sections = await dbGetAll('sections');
+
+            let filteredStudents = students;
+            if (classId) {
+                filteredStudents = students.filter(s => s.classId === Number(classId));
+            }
+
+            const container = document.getElementById('rep-content-body');
+
+            if (type === 'student_list') {
+                document.getElementById('rep-heading').innerText = 'كشف أسماء الطلاب المسجلين';
+                container.innerHTML = `
+                    <table class="w-full text-right text-xs border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800 font-bold border-b border-slate-300">
+                                <th class="p-2 border border-slate-300">#</th>
+                                <th class="p-2 border border-slate-300">اسم الطالب</th>
+                                <th class="p-2 border border-slate-300">الرقم الأكاديمي</th>
+                                <th class="p-2 border border-slate-300">الصف والشعبة</th>
+                                <th class="p-2 border border-slate-300">هاتف ولي الأمر</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredStudents.map((st, i) => {
+                                const cls = classes.find(c => c.id === st.classId)?.name || '';
+                                const sec = sections.find(s => s.id === st.sectionId)?.name || '';
+                                return `
+                                    <tr class="border-b border-slate-200">
+                                        <td class="p-2 border border-slate-300 font-mono">${i + 1}</td>
+                                        <td class="p-2 border border-slate-300 font-bold text-slate-900">${st.name}</td>
+                                        <td class="p-2 border border-slate-300 font-mono">${st.studentNumber}</td>
+                                        <td class="p-2 border border-slate-300">${cls} (${sec})</td>
+                                        <td class="p-2 border border-slate-300 font-mono dir-ltr">${st.phone || '-'}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'attendance_sheet') {
+                document.getElementById('rep-heading').innerText = 'كشف الحضور والغياب المجمع';
+                const attendance = await dbGetAll('attendance');
+
+                container.innerHTML = `
+                    <table class="w-full text-right text-xs border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800 font-bold border-b border-slate-300">
+                                <th class="p-2 border border-slate-300">اسم الطالب</th>
+                                <th class="p-2 border border-slate-300 text-center">أيام الحضور</th>
+                                <th class="p-2 border border-slate-300 text-center">أيام الغياب</th>
+                                <th class="p-2 border border-slate-300 text-center">مرات التأخير</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredStudents.map(st => {
+                                const stAtt = attendance.filter(a => a.studentId === st.id);
+                                const pCount = stAtt.filter(a => a.status === 'present').length;
+                                const aCount = stAtt.filter(a => a.status === 'absent').length;
+                                const lCount = stAtt.filter(a => a.status === 'late').length;
+
+                                return `
+                                    <tr class="border-b border-slate-200">
+                                        <td class="p-2 border border-slate-300 font-bold">${st.name}</td>
+                                        <td class="p-2 border border-slate-300 text-center font-bold text-emerald-800">${pCount}</td>
+                                        <td class="p-2 border border-slate-300 text-center font-bold text-rose-800">${aCount}</td>
+                                        <td class="p-2 border border-slate-300 text-center font-bold text-amber-800">${lCount}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'grades_summary') {
+                document.getElementById('rep-heading').innerText = 'كشف نتائج ورصد الدرجات';
+                const grades = await dbGetAll('grades');
+
+                container.innerHTML = `
+                    <table class="w-full text-right text-xs border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-200 text-slate-800 font-bold border-b border-slate-300">
+                                <th class="p-2 border border-slate-300">اسم الطالب</th>
+                                <th class="p-2 border border-slate-300 text-center">مجموع الدرجات المرصودة</th>
+                                <th class="p-2 border border-slate-300 text-center">عدد الاختبارات</th>
+                                <th class="p-2 border border-slate-300 text-center">المتوسط</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredStudents.map(st => {
+                                const stGrades = grades.filter(g => g.studentId === st.id);
+                                const sum = stGrades.reduce((acc, g) => acc + Number(g.score || 0), 0);
+                                const avg = stGrades.length > 0 ? Math.round(sum / stGrades.length) : 0;
+
+                                return `
+                                    <tr class="border-b border-slate-200">
+                                        <td class="p-2 border border-slate-300 font-bold">${st.name}</td>
+                                        <td class="p-2 border border-slate-300 text-center font-mono font-bold">${sum}</td>
+                                        <td class="p-2 border border-slate-300 text-center">${stGrades.length}</td>
+                                        <td class="p-2 border border-slate-300 text-center font-bold text-emerald-800">${avg}%</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+
+        // --- H. SETTINGS & BACKUP ---
+        async function loadSettingsView() {
+            const settings = await dbGetAll('settings');
+            const getSet = (k) => settings.find(s => s.key === k)?.value || '';
+
+            document.getElementById('set-teacher-name').value = getSet('teacherName') || 'Eng-Shafiq';
+            document.getElementById('set-school-name').value = getSet('schoolName') || 'مدرسة التفوق';
+            document.getElementById('set-academic-year').value = getSet('academicYear') || '2026/2025';
+            document.getElementById('set-term').value = getSet('term') || 'الفصل الأول';
+        }
+
+        async function saveSettings(e) {
+            e.preventDefault();
+            await dbPut('settings', { key: 'teacherName', value: document.getElementById('set-teacher-name').value });
+            await dbPut('settings', { key: 'schoolName', value: document.getElementById('set-school-name').value });
+            await dbPut('settings', { key: 'academicYear', value: document.getElementById('set-academic-year').value });
+            await dbPut('settings', { key: 'term', value: document.getElementById('set-term').value });
+
+            showToast('تم حفظ الإعدادات بنجاح');
+            loadDashboardData();
+        }
+
+        async function exportBackupJSON() {
+            const backup = {
+                settings: await dbGetAll('settings'),
+                classes: await dbGetAll('classes'),
+                sections: await dbGetAll('sections'),
+                subjects: await dbGetAll('subjects'),
+                students: await dbGetAll('students'),
+                attendance: await dbGetAll('attendance'),
+                exams: await dbGetAll('exams'),
+                grades: await dbGetAll('grades'),
+                schedule: await dbGetAll('schedule'),
+                exportedAt: new Date().toISOString()
+            };
+
+            const jsonStr = JSON.stringify(backup, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Hadayati_v3_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showToast('تم تصدير النسخة الاحتياطية بنجاح');
+        }
+
+        async function importBackupJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (event) => {
+                try {
+                    const data = JSON.parse(event.target.result);
+
+                    const stores = ['settings', 'classes', 'sections', 'subjects', 'students', 'attendance', 'exams', 'grades', 'schedule'];
+                    for (let storeName of stores) {
+                        if (data[storeName]) {
+                            await dbClearStore(storeName);
+                            for (let item of data[storeName]) {
+                                await dbPut(storeName, item);
+                            }
+                        }
+                    }
+
+                    showToast('تم استرجاع قاعدة البيانات بنجاح!');
+                    refreshCurrentTab();
+                } catch (err) {
+                    alert('خطأ أثناء قراءة ملف النسخة الاحتياطية.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        async function resetSampleData() {
+            if (!confirm('هل أنت تأكد من استعادة البيانات النموذجية الأولية؟ سيتم مسح التغييرات الحالية.')) return;
+
+            const stores = ['settings', 'classes', 'sections', 'subjects', 'students', 'attendance', 'exams', 'grades', 'schedule'];
+            for (let storeName of stores) {
+                await dbClearStore(storeName);
+            }
+
+            await seedInitialDataIfNeeded();
+            showToast('تمت إعادة تحميل البيانات النموذجية بنجاح');
+            refreshCurrentTab();
+        }
+
+        // ==========================================
+        // 5. UTILITY FUNCTIONS (MODALS & TOASTS)
+        // ==========================================
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 border border-emerald-500/50 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize Header Date
+        document.getElementById('header-date').innerText = new Date().toLocaleDateString('ar-EG', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // App Entry Point
+        window.addEventListener('DOMContentLoaded', async () => {
+            await initDB();
+            await seedInitialDataIfNeeded();
+            lucide.createIcons();
+            switchTab('dashboard');
+        });
+    </script>
+</body>
+</html>
